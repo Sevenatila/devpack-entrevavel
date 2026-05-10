@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>// LINK_VAULT :: v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #00B4FF;
+    --blue-dim: #0077aa;
+    --blue-glow: rgba(0,180,255,0.25);
+    --blue-border: rgba(0,180,255,0.4);
+    --bg: #020810;
+    --surface: #040d1a;
+    --surface2: #071428;
+    --text: #a8d8f0;
+    --text-dim: #3a6b8a;
+    --green: #00ff9d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.07) 2px,
+      rgba(0,0,0,0.07) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,180,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--blue-border);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .logo-prefix {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 900;
+    color: var(--blue);
+    text-shadow: 0 0 30px var(--blue-glow), 0 0 60px rgba(0,180,255,0.1);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  h1 span { color: #fff; opacity: 0.15; }
+
+  .header-meta { margin-left: auto; text-align: right; }
+
+  .status-line {
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 2px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    margin-right: 6px;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .count-display { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-border), transparent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--blue-border);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--blue-glow) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--blue);
+    background: var(--surface2);
+    box-shadow: 0 0 20px var(--blue-glow), inset 0 0 20px rgba(0,180,255,0.05);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 18px 18px 0;
+    border-color: transparent var(--blue-border) transparent transparent;
+    transition: border-color 0.2s;
+  }
+  .card:hover::after {
+    border-color: transparent var(--blue) transparent transparent;
+  }
+
+  .card-index {
+    font-size: 9px;
+    color: var(--text-dim);
+    min-width: 22px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .card:hover .card-index { color: var(--blue); }
+
+  .card-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--blue-border);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .card:hover .card-divider { background: var(--blue); }
+
+  .card-name {
+    font-size: 12px;
+    line-height: 1.35;
+    flex: 1;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .card:hover .card-name { color: #fff; }
+
+  .card-arrow {
+    font-size: 14px;
+    color: var(--text-dim);
+    transition: color 0.2s, transform 0.2s;
+    flex-shrink: 0;
+  }
+  .card:hover .card-arrow {
+    color: var(--blue);
+    transform: translateX(3px);
+  }
+
+  footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--blue-border);
+    padding-top: 20px;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="logo-block">
+      <div class="logo-prefix">// SISTEMA DE ACESSO</div>
+      <h1>LINK<span>_</span>VAULT</h1>
+    </div>
+    <div class="header-meta">
+      <div class="status-line"><span class="status-dot"></span>ONLINE</div>
+      <div class="count-display">30 ENTRADAS MAPEADAS</div>
+    </div>
+  </header>
+
+  <div class="section-label">// DIRETÓRIO DE SISTEMAS</div>
+
+  <div class="grid">
+
+    <a class="card" href="https://drive.google.com/drive/folders/1yq-XDIpFywOaIPtgOM83Q0-ukSjcRfLX" target="_blank">
+      <span class="card-index">01</span><div class="card-divider"></div>
+      <span class="card-name">Gestor Pix</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1XGgRomucYbwEj_ftcfZuUHBfIUp1sLyI" target="_blank">
+      <span class="card-index">02</span><div class="card-divider"></div>
+      <span class="card-name">CRM Open Source</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1EV-rs0-dExd3YqR7mmvF8-j5yE5UOdco" target="_blank">
+      <span class="card-index">03</span><div class="card-divider"></div>
+      <span class="card-name">Business Extractor</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1bUL9_zeSoLg0BbZg4UHHk46otlr8SsjD" target="_blank">
+      <span class="card-index">04</span><div class="card-divider"></div>
+      <span class="card-name">Cortes Milionários</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1Ft5kHDCIAmiOaO_0Y2WavG1wxswJ_PG_" target="_blank">
+      <span class="card-index">05</span><div class="card-divider"></div>
+      <span class="card-name">Sistema Hotel</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1BCbe9PDpuE2BOjCGZUPxHQ59CdVQja-R" target="_blank">
+      <span class="card-index">06</span><div class="card-divider"></div>
+      <span class="card-name">GESTOR PRO+</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1aJBJUXi2V07UytFOdvWwA4W-LUPrIoB9" target="_blank">
+      <span class="card-index">07</span><div class="card-divider"></div>
+      <span class="card-name">Gestor de Ordem de Serviços</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1yCFAAwE_eFMkMQl_3XdQ_yPTdZq-ni5u" target="_blank">
+      <span class="card-index">08</span><div class="card-divider"></div>
+      <span class="card-name">OFICINA SMART</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1jglMroSHW86HWILCiYyb4OaQiMZj4ST8" target="_blank">
+      <span class="card-index">09</span><div class="card-divider"></div>
+      <span class="card-name">Sistema Conversor de Imagens</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1T_NYnzBsL9BD7HAt_Gxk0H3tmwMQuGkK" target="_blank">
+      <span class="card-index">10</span><div class="card-divider"></div>
+      <span class="card-name">ERP SaaS</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1xIiVEKanKlppudLw462a7fFnyS5HdJBL" target="_blank">
+      <span class="card-index">11</span><div class="card-divider"></div>
+      <span class="card-name">Script de Rifas</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1hP09hGHhwW5l9Z2ht2FOtbWOhbuQZG5N" target="_blank">
+      <span class="card-index">12</span><div class="card-divider"></div>
+      <span class="card-name">Stackposts</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1EeYnu9RTY5R8-j9eV7uP8IjBAk0wb1dj" target="_blank">
+      <span class="card-index">13</span><div class="card-divider"></div>
+      <span class="card-name">Sistema de Armazenamento</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1LRKX4QpgZ-3fB-6RKcefhywPmdDpmdXJ" target="_blank">
+      <span class="card-index">14</span><div class="card-divider"></div>
+      <span class="card-name">Sistema Barbearia</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/drive/folders/1SgMS4k36OK2jT56JSibmLKzsi_gXSpHg" target="_blank">
+      <span class="card-index">15</span><div class="card-divider"></div>
+      <span class="card-name">Sistema Multizap</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1fa2Hcd0C7z8wE1KVXjJkSDSWHPKej-0q/view" target="_blank">
+      <span class="card-index">16</span><div class="card-divider"></div>
+      <span class="card-name">POSGo SaaS</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1pv4lHhjt2II-3sFw4Z5B6eB_TyR1EzQG/view" target="_blank">
+      <span class="card-index">17</span><div class="card-divider"></div>
+      <span class="card-name">AskMe</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1UkWyhiiXniMskU0AwVPdrMreY0akCIoq/view" target="_blank">
+      <span class="card-index">18</span><div class="card-divider"></div>
+      <span class="card-name">MultiSaas v2.1.2</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1vNYz46Wqtll-2dAeY5RodnEVE1fRFnsI/view" target="_blank">
+      <span class="card-index">19</span><div class="card-divider"></div>
+      <span class="card-name">Jobs Portal v4.1</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1nlcRgG4Z9Ma3OI_qeuBfLuSHhMBoddny/view" target="_blank">
+      <span class="card-index">20</span><div class="card-divider"></div>
+      <span class="card-name">CredCrypto v3.1.2</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1WoH0tmpGYhj5RYdq-9ZI2yepmRYs5QXk/view" target="_blank">
+      <span class="card-index">21</span><div class="card-divider"></div>
+      <span class="card-name">Academy LMS</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1thVB8Q1qTZJd8VfAcHh3Bu-ooxNZ0JWg/view" target="_blank">
+      <span class="card-index">22</span><div class="card-divider"></div>
+      <span class="card-name">InfuLab v1.1</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1HmfXmhMajhf6yONWvNfKKyifxLXyh77S/view" target="_blank">
+      <span class="card-index">23</span><div class="card-divider"></div>
+      <span class="card-name">FansOnly Patrons</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1UGXC2Ly8jotURTsWqjUsE5OF__yV5krr/view" target="_blank">
+      <span class="card-index">24</span><div class="card-divider"></div>
+      <span class="card-name">Multi Restaurant Online</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1MKMq5v2RCGy5T2uUd8GLIytFlYoqbdtf/view" target="_blank">
+      <span class="card-index">25</span><div class="card-divider"></div>
+      <span class="card-name">eWallet</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1uNbctJHI6FkDk-tATh45aQ3F7DVgo65v/view" target="_blank">
+      <span class="card-index">26</span><div class="card-divider"></div>
+      <span class="card-name">Sistema Clínica</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1f8vLGMf-l1PRMLuu6IDIoo7SIapz4tM4/view" target="_blank">
+      <span class="card-index">27</span><div class="card-divider"></div>
+      <span class="card-name">Sistema Advogado</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/17o7EyVLsfFZ90PXYuOHFNhk2hcGqubJ1/view" target="_blank">
+      <span class="card-index">28</span><div class="card-divider"></div>
+      <span class="card-name">Sistema OS Mapos</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1dy0b_pHLa8-vwLKJlsjOIgYq9HVbpp4d/view" target="_blank">
+      <span class="card-index">29</span><div class="card-divider"></div>
+      <span class="card-name">MMN Multi Nível SaaS</span><span class="card-arrow">›</span>
+    </a>
+
+    <a class="card" href="https://drive.google.com/file/d/1dkT4HScMULki-gjyCGPjXPAiKtl5LnR1/view" target="_blank">
+      <span class="card-index">30</span><div class="card-divider"></div>
+      <span class="card-name">Clone Taxi</span><span class="card-arrow">›</span>
+    </a>
+
+  </div>
+
+  <footer>
+    <span>// LINK_VAULT v1.0 :: WHITE LABEL DIRECTORY</span>
+    <span>30 SISTEMAS CADASTRADOS</span>
+  </footer>
+
+</div>
+</body>
+</html>
